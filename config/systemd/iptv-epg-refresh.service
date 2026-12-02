@@ -1,0 +1,8 @@
+[Unit]
+Description=刷新陕西电信IPTV频道列表(EPG登录+生成M3U)
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/bin/iptv-epg-refresh.py refresh
+ExecStartPost=/bin/systemctl reload-or-restart rtp2httpd

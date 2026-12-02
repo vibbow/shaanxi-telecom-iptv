@@ -1,0 +1,15 @@
+# 含明文密码的本地配置
+iptv-epg.toml
+
+# 脚本生成物
+iptv.m3u
+epg.xml
+channels.tsv
+logo_names.json
+logos/
+
+# 第三方二进制
+rtp2httpd
+miniserve
+
+__pycache__/

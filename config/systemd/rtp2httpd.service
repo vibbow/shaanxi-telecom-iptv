@@ -1,0 +1,24 @@
+[Unit]
+Description=rtp2httpd - multicast RTP to HTTP stream converter (IPTV)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rtp2httpd
+Group=rtp2httpd
+ExecStart=/usr/local/bin/rtp2httpd -c /etc/rtp2httpd/rtp2httpd.conf
+Restart=on-failure
+RestartSec=3
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectControlGroups=yes
+ReadWritePaths=/var/lib/rtp2httpd /var/log/rtp2httpd-access.log
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

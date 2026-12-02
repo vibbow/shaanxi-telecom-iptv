@@ -1,0 +1,16 @@
+# iptv-epg-refresh.py 的配置文件示例（部署到服务器 /etc/rtp2httpd/iptv-epg.toml）
+#
+# 含明文密码，部署后请 chmod 600、属主 root（刷新脚本由 root 的 systemd 服务运行）：
+#   chown root:root /etc/rtp2httpd/iptv-epg.toml && chmod 600 /etc/rtp2httpd/iptv-epg.toml
+
+[account]
+user_id = "your_epg_user_id"
+password = "your_epg_password"
+stbid = "your_32_char_stbid"
+
+[output]
+dir = "/etc/rtp2httpd"
+
+[logo]
+# 播放器能访问到的台标服务地址（miniserve 监听 5141）
+http_base = "http://192.168.1.10:5141"

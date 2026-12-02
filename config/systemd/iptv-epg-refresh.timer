@@ -1,0 +1,10 @@
+[Unit]
+Description=每6小时刷新一次IPTV频道列表(回看签名/组播地址可能变化)
+
+[Timer]
+OnBootSec=5m
+OnUnitActiveSec=6h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

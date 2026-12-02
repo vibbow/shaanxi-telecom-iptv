@@ -1,0 +1,24 @@
+[Unit]
+Description=台标静态文件服务 (miniserve, 端口 5141)
+Documentation=https://github.com/svenstaro/miniserve
+After=network.target
+
+[Service]
+# /etc/rtp2httpd 只有 root 和 rtp2httpd 组能进入，所以用 rtp2httpd 用户运行
+User=rtp2httpd
+Group=rtp2httpd
+# --disable-indexing：不提供目录列表；台标几乎永远不变，浏览器/播放器缓存一年
+ExecStart=/usr/local/bin/miniserve --interfaces 0.0.0.0 --port 5141 --disable-indexing \
+    --header "Cache-Control: public, max-age=31536000" /etc/rtp2httpd/logos
+Restart=on-failure
+RestartSec=5
+
+# 只读提供台标目录，不需要任何写权限
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadOnlyPaths=/etc/rtp2httpd/logos
+
+[Install]
+WantedBy=multi-user.target
